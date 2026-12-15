@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Browser Use review</title>
+<h1>Browser Use review</h1>
+<p>Review marker 4827</p>
+<form>
+    <p><label for="nickname">Nickname</label> <input id="nickname" required></p>
+    <p><label for="color">Color</label>
+        <select id="color"><option>Red</option><option>Green</option></select>
+    </p>
+    <button>Preview</button>
+    <output aria-live="polite"></output>
+</form>
+<p><label>Example password <input type="password" disabled></label></p>
+<p><label>Example file <input type="file" disabled></label></p>
+<p style="margin-top:110vh">End of review</p>
+<script>
+document.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    document.querySelector('output').textContent =
+        document.querySelector('#nickname').value + ' chose ' + document.querySelector('#color').value;
+});
+</script>
+</html>

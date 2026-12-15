@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Browser Use</title>
+<style>
+:root {color-scheme: light dark; font: 14px/1.45 system-ui}
+body {width: 295px; padding: 14px; margin:0}
+h1 {font-size: 17px; margin:0}
+p {margin:8px 0 14px}
+small {display:block; opacity:.8; margin:10px 0}
+input,button {box-sizing:border-box; width:100%; padding:8px; border:1px solid #8886; border-radius:7px; font:inherit; margin-top:5px}
+button {cursor:pointer; font-weight:550}
+#connect {background:#2356c1; color:white}
+#stop {background:#b33123; color:white}
+</style>
+<h1>Browser Use</h1>
+<p role="status" id="status"></p>
+<button hidden id="stop">Stop sharing</button>
+<form>
+<label>Code from desktop Settings → Browser Use
+<input required inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off"></label>
+<small>When you enable Browser in a thread, the selected agent provider can receive tab titles, addresses, visible text and controls from signed-in sites. Replies may include what the agent read. It can click and edit forms without further prompts.</small>
+<button id="connect">Connect</button>
+</form>
+<button hidden id="allow">Allow website access</button>
+<script type="module" src="popup.js"></script>
+</html>
