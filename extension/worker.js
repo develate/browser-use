@@ -1,4 +1,4 @@
-import { session, permitted } from './browser.js';
+import { session, permitted, Refusal } from './browser.js';
 
 let port, current, reconnect;
 let status = 'Disconnected';
@@ -55,9 +55,12 @@ async function connect(code) {
         let result;
         try {
             result = await scope.run(message);
-        } catch {
+        } catch (error) {
             result = {
-                error: 'Page unavailable or permission denied. Check site access and read the page again.',
+                error:
+                    error instanceof Refusal
+                        ? error.message
+                        : 'The browser could not complete this. Read the page before repeating an action.',
             };
         }
         if (port === channel && current === scope && Date.now() < message.deadline) {

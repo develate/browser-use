@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "develate Code Browser Use",
   "description": "Share a Chromium profile with a desktop develate Code thread to read pages and use visible website controls.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "120",
   "permissions": ["nativeMessaging", "scripting", "storage"],
   "optional_host_permissions": ["http://*/*", "https://*/*"],
